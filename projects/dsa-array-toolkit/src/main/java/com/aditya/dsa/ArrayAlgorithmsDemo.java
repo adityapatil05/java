@@ -7,17 +7,15 @@ public final class ArrayAlgorithmsDemo {
     }
 
     public static void main(String[] args) {
-        int[] values = {8, 3, 5, 3, -1, 12};
-        int[] sorted = ArrayAlgorithms.mergeSort(values);
+        int[] sortedValues = {2, 4, 6, 8, 10, 12};
+        int target = 8;
+        int index = ArrayAlgorithms.binarySearch(sortedValues, target);
 
-        System.out.println("Original: " + Arrays.toString(values));
-        System.out.println("Merge sort: " + Arrays.toString(sorted));
-        System.out.println("Index of 5: " + ArrayAlgorithms.binarySearch(sorted, 5));
-        System.out.println("Two-sum indices for 7: "
-                + ArrayAlgorithms.twoSumIndices(values, 7)
-                        .map(Arrays::toString)
-                        .orElse("not found"));
-        System.out.println("Rotate right by 2: "
-                + Arrays.toString(ArrayAlgorithms.rotateRight(values, 2)));
+        System.out.println("Array: " + Arrays.toString(sortedValues));
+        if (index >= 0) {
+            System.out.println(target + " found at index " + index + ".");
+        } else {
+            System.out.println(target + " was not found.");
+        }
     }
 }

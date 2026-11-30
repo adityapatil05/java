@@ -1,21 +1,21 @@
-# Java DSA Array Toolkit
+# Java Binary Search Practice
 
-A small, dependency-free Java project demonstrating common array algorithms with a runnable example and focused tests.
+A small beginner-friendly Java project that searches for a value in a sorted array.
 
-## Algorithms
+## How It Works
 
-| Algorithm | Complexity | Behavior |
-| --- | --- | --- |
-| Merge sort | O(n log n) time, O(n) space | Returns a sorted copy; leaves the input unchanged |
-| Binary search | O(log n) time, O(1) space | Searches a sorted array and returns an index or `-1` |
-| Two-sum | O(n) time, O(n) space | Returns two distinct matching indices, if they exist |
-| Right rotation | O(n) time, O(n) space | Returns a rotated copy; negative distances rotate left |
+1. Check the middle value of the current search range.
+2. If it matches the target, return its index.
+3. If the target is larger, continue in the right half; otherwise, continue in the left half.
+4. If the range becomes empty, return `-1`.
+
+Because each comparison removes half of the remaining values, the search takes **O(log n)** time and uses **O(1)** extra space. The input array must already be sorted in ascending order.
 
 ## Requirements
 
 - Java 11 or later
 
-## Run
+## Run the Demo
 
 From this directory:
 
@@ -25,22 +25,13 @@ javac -d out src/main/java/com/aditya/dsa/ArrayAlgorithms.java src/main/java/com
 java -cp out com.aditya.dsa.ArrayAlgorithmsDemo
 ```
 
-## Test
+## Run the Tests
 
-The test runner uses only the JDK, so no external test framework is needed:
+The tests use only the JDK; no external test framework is required:
 
 ```bash
 javac -cp out -d out src/test/java/com/aditya/dsa/ArrayAlgorithmsTest.java
 java -cp out com.aditya.dsa.ArrayAlgorithmsTest
 ```
 
-## Project Layout
-
-```text
-src/
-├── main/java/com/aditya/dsa/
-│   ├── ArrayAlgorithms.java
-│   └── ArrayAlgorithmsDemo.java
-└── test/java/com/aditya/dsa/
-    └── ArrayAlgorithmsTest.java
-```
+The tests cover a found value, a missing value, and empty or single-value arrays.
